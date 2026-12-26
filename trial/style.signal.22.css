@@ -1,0 +1,471 @@
+/* Signal - trial design base. Look only: no markup or behaviour changes. */
+:root{
+  --s-bg:#0a0e1a; --s-bg2:#0d1322; --s-surface:#131a2b; --s-surface2:#0e1424;
+  --s-line:#1b2438; --s-line2:#243049; --s-ink:#f2f5fa; --s-dim:#98a3b8; --s-dim2:#6f7c93;
+  --s-acc:#ffb020; --s-acc-soft:rgba(255,176,32,.14); --s-ok:#37d39b; --s-bad:#ff6b6b;
+  --s-r:18px; --s-r-sm:12px;
+}
+html,body{background:var(--s-bg)!important;color:var(--s-ink)!important;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif!important;
+  -webkit-font-smoothing:antialiased}
+.team-shell{background:var(--s-bg)!important;max-width:430px!important;margin:0 auto!important;
+  padding:0 14px 92px!important;min-height:100vh;position:relative}
+.team-shell *{letter-spacing:0}
+
+/* app bar */
+.team-appbar{display:flex!important;align-items:center!important;gap:12px!important;
+  padding:20px 0 14px!important;background:transparent!important;border:0!important}
+.team-appbar-name{font-size:15px!important;font-weight:800!important;color:var(--s-ink)!important}
+.team-appbar-name::before{content:"FT";display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border-radius:12px;background:var(--s-acc);color:#0a0e1a;
+  font-size:15px;font-weight:800;margin-right:11px;vertical-align:middle}
+.team-appbar-sep{display:none!important}
+.team-appbar-section{font-size:11.5px!important;color:var(--s-dim)!important;font-weight:600!important}
+.team-appbar-right{font-size:11px!important;color:var(--s-dim2)!important;font-variant-numeric:tabular-nums!important}
+.team-appbar-dot{width:7px!important;height:7px!important;border-radius:50%!important;background:var(--s-ok)!important}
+.team-trial-badge{background:var(--s-acc-soft)!important;color:var(--s-acc)!important;border:0!important;
+  font-size:9.5px!important;font-weight:800!important;letter-spacing:.14em!important;
+  padding:4px 8px!important;border-radius:999px!important}
+
+/* data bar */
+.team-databar{background:var(--s-surface)!important;border:0!important;border-radius:var(--s-r-sm)!important;
+  padding:11px 13px!important;margin:0 0 14px!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:12px!important}
+.team-databar-line{font-size:11px!important;color:var(--s-ink)!important;font-weight:600!important}
+.team-databar-note{font-size:10.5px!important;color:var(--s-dim2)!important;margin-top:2px!important}
+.team-databar-error-line{font-size:10.5px!important;color:var(--s-bad)!important;margin-top:3px!important}
+.team-refresh{background:var(--s-acc-soft)!important;color:var(--s-acc)!important;border:0!important;
+  border-radius:11px!important;padding:9px 13px!important;font-size:11.5px!important;font-weight:700!important}
+
+/* nav - bottom bar on phone, tile strip on wide */
+.team-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+  display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:0!important;
+  background:rgba(13,19,34,.97)!important;border-top:1px solid var(--s-line)!important;
+  padding:8px 6px 14px!important;margin:0!important;z-index:40;backdrop-filter:blur(10px)}
+.team-nav .team-tile{background:transparent!important;border:0!important;border-radius:10px!important;
+  padding:6px 2px!important;display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:3px!important;color:var(--s-dim2)!important;font-size:9.5px!important;font-weight:700!important}
+.team-nav .team-tile::before{content:"●";font-size:15px;line-height:1;color:var(--s-dim2);opacity:.55}
+.team-nav .team-tile[data-accent="today"]::before{content:"◉"}
+.team-nav .team-tile[data-accent="perf"]::before{content:"▦"}
+.team-nav .team-tile[data-accent="schedule"]::before{content:"▤"}
+.team-nav .team-tile[data-accent="kpi"]::before{content:"◈"}
+.team-nav .team-tile[data-accent="chat"]::before{content:"✉"}
+.team-nav .team-tile-on{color:var(--s-acc)!important;background:var(--s-acc-soft)!important}
+.team-nav .team-tile-on::before{color:var(--s-acc)!important;opacity:1}
+.team-tile-label{font-size:9.5px!important;letter-spacing:.02em!important}
+.team-tile-new{position:absolute!important;margin:-18px 0 0 18px!important;width:6px!important;height:6px!important;
+  border-radius:50%!important;background:var(--s-acc)!important}
+
+/* body + sections */
+.team-body{display:block!important}
+.team-panel{background:transparent!important;border:0!important;padding:0!important}
+.team-p-title,.team-q-title,.team-sched-title{font-size:20px!important;font-weight:800!important;
+  letter-spacing:-.02em!important;color:var(--s-ink)!important;margin:6px 0 4px!important}
+.team-p-period,.team-q-period{font-size:11px!important;color:var(--s-dim)!important;line-height:1.5!important}
+.team-p-intro,.team-q-intro,.team-sched-head{margin-bottom:14px!important}
+.team-section-label,.team-m-section,.team-q-inline-label{font-size:9.5px!important;font-weight:800!important;
+  letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--s-acc)!important;margin:16px 0 8px!important}
+
+/* generic surfaces */
+.team-m-card,.team-q-card,.team-row,.team-card,.team-day,.team-sched-person,.team-kpi-row,
+.team-attend-row,.team-leave-row,.team-account,.team-chat-item{background:var(--s-surface)!important;
+  border:0!important;border-radius:var(--s-r)!important;padding:14px!important;margin:0 0 10px!important}
+.team-m-card{border-left:4px solid var(--s-acc)!important}
+.team-m-head{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:8px!important}
+.team-p-name,.team-q-name,.team-row-name,.team-m-name{font-size:14.5px!important;font-weight:800!important;
+  letter-spacing:-.01em!important;color:var(--s-ink)!important}
+.team-p-idchip,.team-q-idchip,.team-row-meta,.team-m-evals,.team-id,.team-row-text{font-size:11px!important;
+  color:var(--s-dim)!important;font-variant-numeric:tabular-nums!important}
+.team-p-idchip,.team-q-idchip{background:var(--s-surface2)!important;border-radius:8px!important;
+  padding:3px 7px!important;display:inline-block!important}
+
+/* figures */
+.team-p-grid,.team-q-grid,.team-facts,.team-summary,.team-marks,.team-kpi-chips{
+  display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;margin:12px 0 0!important}
+.team-p-figure,.team-q-figure,.team-fact,.team-summary-split>*{background:var(--s-surface2)!important;
+  border:0!important;border-radius:13px!important;padding:11px 11px 10px!important}
+.team-p-label,.team-q-figure-label,.team-fact-label{font-size:9px!important;font-weight:700!important;
+  letter-spacing:.1em!important;text-transform:uppercase!important;color:var(--s-dim)!important}
+.team-p-value,.team-q-figure-value,.team-fact-value{display:block!important;font-size:18.5px!important;
+  font-weight:800!important;letter-spacing:-.03em!important;color:var(--s-ink)!important;
+  font-variant-numeric:tabular-nums!important;margin-top:3px!important}
+.team-summary-percent{font-size:24px!important;font-weight:800!important;color:var(--s-acc)!important}
+
+/* quality */
+.team-q-open,.team-q-back,.team-back{display:inline-flex!important;align-items:center!important;gap:6px!important;
+  background:var(--s-acc-soft)!important;color:var(--s-acc)!important;border:0!important;
+  border-radius:11px!important;padding:9px 13px!important;font-size:12px!important;font-weight:700!important;
+  margin:12px 0!important}
+.team-q-search,.team-search{background:var(--s-surface)!important;border:0!important;border-radius:14px!important;
+  padding:4px 12px!important;margin:12px 0!important}
+.team-q-search-input,.team-input{background:transparent!important;border:0!important;color:var(--s-ink)!important;
+  font-size:13.5px!important;padding:10px 0!important;width:100%!important}
+.team-q-search-input::placeholder{color:var(--s-dim2)!important}
+.team-q-tag,.team-q-summarychip,.team-kpi-chip{background:var(--s-surface2)!important;color:var(--s-dim)!important;
+  border:0!important;border-radius:8px!important;padding:3px 8px!important;font-size:9.5px!important;
+  font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+.team-q-tag-accuracy{background:var(--s-acc-soft)!important;color:var(--s-acc)!important}
+.team-q-inline,.team-q-comments,.team-q-list{margin-top:12px!important}
+.team-q-comment{background:var(--s-surface2)!important;border-radius:13px!important;padding:10px!important;
+  margin:0 0 9px!important}
+.team-q-comment-tags{display:flex!important;gap:6px!important;margin-bottom:7px!important}
+.team-q-comment-text,.team-q-comment .team-q-comment-text{font-size:11.5px!important;line-height:1.7!important;
+  color:#dbe3ef!important;direction:rtl!important;text-align:right!important;
+  font-family:"Noto Naskh Arabic","Segoe UI",sans-serif!important}
+.team-q-comment-member{font-size:10.5px!important;color:var(--s-dim2)!important;margin-bottom:5px!important}
+.team-q-comments-title,.team-q-comments-note{font-size:11px!important;color:var(--s-dim)!important}
+.team-q-na,.team-q-empty,.team-q-comment-none{background:transparent!important;border:1px dashed var(--s-line2)!important;
+  border-radius:14px!important;padding:14px!important;color:var(--s-dim2)!important;font-size:12px!important}
+
+/* seat plan, schedule, attendance, chat */
+.team-plan-head,.team-sched-day-title,.team-attend-day{font-size:10px!important;font-weight:800!important;
+  letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--s-acc)!important}
+.team-seatplan,.team-sched,.team-attend,.team-chat,.team-kpitab,.team-leave{background:transparent!important}
+.team-row-seat,.team-sched-shift-num,.team-shift-pill{background:var(--s-acc-soft)!important;color:var(--s-acc)!important;
+  border-radius:9px!important;padding:3px 8px!important;font-size:11.5px!important;font-weight:800!important;
+  font-variant-numeric:tabular-nums!important}
+.team-row-right,.team-sched-meta{font-size:11px!important;color:var(--s-dim)!important}
+.team-seg{background:var(--s-surface)!important;border:0!important;border-radius:13px!important;padding:4px!important;
+  display:grid!important;grid-auto-flow:column!important;gap:4px!important;margin:10px 0 14px!important}
+.team-seg-btn{background:transparent!important;border:0!important;border-radius:10px!important;
+  padding:9px 6px!important;font-size:12px!important;font-weight:700!important;color:var(--s-dim)!important}
+.team-seg-on{background:var(--s-acc-soft)!important;color:var(--s-acc)!important}
+.team-days,.team-week-scroll,.team-sched-group,.team-attend-list,.team-chat-list{background:transparent!important}
+.team-day{background:var(--s-surface)!important;border-radius:14px!important;padding:10px!important}
+.team-day-num{font-size:18px!important;font-weight:800!important;color:var(--s-ink)!important}
+.team-day-name{font-size:9.5px!important;color:var(--s-dim2)!important;text-transform:uppercase!important}
+.team-chat-input,.team-leave-note{background:var(--s-surface)!important;border:0!important;border-radius:14px!important;
+  color:var(--s-ink)!important;padding:11px 13px!important;font-size:13px!important;width:100%!important}
+.team-chat-send,.team-leave-send,.team-mark,.team-attend-mark,.team-shift-sheet,.team-pass-save,
+.team-entry-score,.team-kpi-enter{background:var(--s-acc)!important;color:#0a0e1a!important;border:0!important;
+  border-radius:12px!important;padding:10px 14px!important;font-size:12.5px!important;font-weight:800!important}
+.team-clear,.team-leave-withdraw,.team-chat-del,.team-edit-open,.team-shift-cancel{background:var(--s-surface)!important;
+  color:var(--s-dim)!important;border:0!important;border-radius:12px!important;padding:9px 13px!important;
+  font-size:12px!important;font-weight:700!important}
+
+/* empty states */
+.team-empty{background:var(--s-surface)!important;border:1px dashed var(--s-line2)!important;
+  border-radius:var(--s-r)!important;padding:20px 16px!important;text-align:center!important;margin:12px 0!important}
+.team-empty-title{font-size:12.5px!important;font-weight:800!important;color:var(--s-ink)!important;margin-bottom:5px!important}
+.team-empty-line{font-size:11px!important;color:var(--s-dim)!important;line-height:1.6!important}
+.team-empty-retry{background:var(--s-acc-soft)!important;color:var(--s-acc)!important;border:0!important;
+  border-radius:11px!important;padding:9px 14px!important;font-size:12px!important;font-weight:700!important;margin-top:12px!important}
+
+/* notice strip, sheets, admin */
+.team-line,.team-note,.team-week-note,.team-login-notice,.team-release{background:var(--s-surface)!important;
+  border:0!important;border-left:4px solid var(--s-acc)!important;border-radius:var(--s-r-sm)!important;
+  padding:13px 14px!important;font-size:12.5px!important;color:#dbe3ef!important;margin:0 0 12px!important}
+.team-person-sheet,.team-shift-sheet,.team-enter,.team-card{background:var(--s-bg2)!important;
+  border-radius:22px 22px 0 0!important;padding:20px!important}
+.team-ps-name{font-size:16px!important;font-weight:800!important}
+.team-ps-close{background:var(--s-surface)!important;color:var(--s-dim)!important;border:0!important;
+  border-radius:50%!important;width:32px!important;height:32px!important;font-size:13px!important}
+.team-admincorner,.team-foot,.team-fine{color:var(--s-dim2)!important;font-size:10.5px!important}
+.team-admincorner-btn,.team-pass-toggle,.team-logout,.team-back{color:var(--s-dim)!important;font-size:11.5px!important}
+.team-skel-line,.team-skel-block,.team-skel-pill{background:var(--s-surface)!important;border-radius:10px!important}
+.team-progress-fill,.team-kpi-bar>*{background:var(--s-acc)!important}
+.team-you-badge,.team-mine{background:var(--s-acc-soft)!important;color:var(--s-acc)!important;
+  border-radius:7px!important;font-size:9.5px!important;font-weight:800!important;padding:2px 6px!important}
+.team-status{font-size:10.5px!important;color:var(--s-dim)!important}
+@media(min-width:900px){
+  .team-shell{max-width:1080px!important;padding-bottom:32px!important}
+  .team-nav{position:static!important;grid-template-columns:repeat(5,1fr)!important;background:var(--s-surface)!important;
+    border:0!important;border-radius:var(--s-r)!important;margin:0 0 18px!important;padding:8px!important}
+  .team-nav .team-tile{flex-direction:row!important;gap:8px!important;padding:11px 8px!important;font-size:12px!important}
+  .team-p-grid,.team-q-grid,.team-facts,.team-summary{grid-template-columns:repeat(4,1fr)!important}
+}
+
+/* sign-in screen, Signal */
+.file-card{background:var(--s-surface)!important;border:0!important;border-radius:26px!important;
+  padding:24px!important;max-width:430px!important;margin:34px auto!important;color:var(--s-ink)!important;
+  box-shadow:0 24px 60px rgba(0,0,0,.45)!important}
+.file-header{margin:0 0 18px!important;padding:0 0 16px!important;border-bottom:1px solid var(--s-line)!important}
+.file-title{font-size:18px!important;font-weight:800!important;letter-spacing:-.01em!important;color:var(--s-ink)!important}
+.file-fact{font-size:11px!important;color:var(--s-dim)!important;margin-top:7px!important;
+  font-variant-numeric:tabular-nums!important}
+.file-intro{font-size:12.5px!important;color:var(--s-dim)!important;line-height:1.6!important;margin-top:8px!important}
+.team-login{display:block!important;background:transparent!important}
+.team-login-lead{font-size:13.5px!important;font-weight:700!important;color:var(--s-ink)!important;margin:0!important}
+.team-build{font-size:10.5px!important;color:var(--s-dim2)!important;margin:3px 0 16px!important}
+.team-field{display:block!important;background:var(--s-surface2)!important;border:1px solid transparent!important;
+  border-radius:14px!important;padding:9px 14px 3px!important;margin:0 0 10px!important}
+.team-field:focus-within{border-color:rgba(255,176,32,.55)!important}
+.team-field-label{display:block!important;font-size:9.5px!important;font-weight:800!important;
+  letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--s-dim)!important}
+.team-input{display:block!important;width:100%!important;background:transparent!important;border:0!important;
+  color:var(--s-ink)!important;font-size:14.5px!important;padding:6px 0 11px!important;
+  -webkit-text-fill-color:var(--s-ink)!important;caret-color:var(--s-acc)!important;outline:none!important}
+input.team-input[type="password"]{letter-spacing:.22em!important}
+.team-enter{display:block!important;width:100%!important;margin:16px 0 0!important;background:var(--s-acc)!important;
+  color:#0a0e1a!important;border:0!important;border-radius:14px!important;padding:14px!important;
+  font-size:14px!important;font-weight:800!important;cursor:pointer!important}
+.team-fine{font-size:10.5px!important;color:var(--s-dim2)!important;line-height:1.6!important;margin:14px 0 0!important}
+.team-error{background:rgba(255,107,107,.13)!important;color:#ff9b9b!important;border:0!important;
+  border-radius:12px!important;padding:10px 12px!important;font-size:12px!important;margin:10px 0!important}
+
+/* fit: no horizontal overflow at phone width, on any tab */
+html,body{max-width:100%!important;overflow-x:hidden!important}
+.team-shell{display:block!important;grid-template-columns:none!important}
+.team-shell>*{min-width:0!important}
+.team-body,.team-panel,.team-m,.team-q,.team-kpitab,.team-attend,.team-sched,.team-seatplan,
+.team-chat,.team-leave,.team-list,.team-days,.team-week,.team-summary,.team-marks,.team-facts{
+  min-width:0!important;max-width:100%!important}
+.team-kpi-row,.team-kpi-rowhead,.team-kpi-note,.team-kpi-coverage,.team-kpi-month,.team-summary-line,
+.team-attend-meta,.team-sched-meta,.team-row-meta,.team-q-comment-text,.team-m-evals,.team-id,
+.team-p-idchip,.team-q-idchip,.team-shift-note,.team-leave-window,.team-day-note{
+  white-space:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
+.team-kpi-chips,.team-q-comment-tags,.team-marks,.team-tags,.team-q-comment-member,
+.team-row-right,.team-kpi-adminrow{display:flex!important;flex-wrap:wrap!important;gap:6px!important;
+  min-width:0!important;max-width:100%!important}
+.team-kpi-chip,.team-q-tag,.team-marks>*,.team-kpi-adminrow>*{flex:0 0 auto!important;max-width:100%!important}
+.team-kpi-chips{display:flex!important;grid-template-columns:none!important}
+.team-seatplan,.team-week-scroll,.team-days,.team-sched,.team-kpi-row{overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch!important;max-width:100%!important}
+.team-grid{width:max-content!important;min-width:0!important}
+.team-p-grid,.team-q-grid,.team-facts,.team-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.team-q-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.team-nav{max-width:100vw!important;box-sizing:border-box!important}
+.team-databar,.team-m-card,.team-q-card,.team-row,.team-card,.team-empty,.team-line,.team-note{
+  max-width:100%!important;box-sizing:border-box!important}
+img,svg,table{max-width:100%!important}
+.team-search,.team-q-search{max-width:100%!important;box-sizing:border-box!important}
+.team-input,.team-q-search-input{min-width:0!important;max-width:100%!important}
+@media(min-width:900px){
+  .team-p-grid,.team-q-grid,.team-facts,.team-summary{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+
+/* signed-in header: the page itself is the frame, not a card sitting on it */
+.file-card:not(.team-login-card){background:transparent!important;box-shadow:none!important;border-radius:0!important;
+  max-width:none!important;padding:0!important;margin:0!important;gap:0!important;min-height:0!important}
+.file-card:not(.team-login-card)>.file-header{display:flex!important;flex-direction:column!important;gap:3px!important;
+  padding:14px 16px!important;margin:12px 14px 10px!important;
+  border:1px solid var(--s-line)!important;border-radius:var(--s-r)!important;
+  background:var(--s-surface)!important;box-shadow:0 1px 0 rgba(255,255,255,.02) inset!important}
+.file-card:not(.team-login-card) .file-title{font-size:15px!important;font-weight:800!important;
+  letter-spacing:-.01em!important;color:var(--s-ink)!important;line-height:1.35!important}
+.file-card:not(.team-login-card) .file-fact{font-size:11px!important;color:var(--s-dim)!important;
+  font-variant-numeric:tabular-nums!important;line-height:1.45!important}
+.file-card:not(.team-login-card) .file-intro{font-size:11.5px!important;color:var(--s-dim2)!important;
+  line-height:1.5!important;margin-top:2px!important}
+.file-card:not(.team-login-card) .team-appbar{padding:0 14px 10px!important;background:transparent!important;border:0!important}
+
+/* sign-in card: the header band is a rounded panel too, same family */
+.team-login-card>.file-header,.team-login-card .file-header{
+  border-radius:var(--s-r)!important;border:1px solid var(--s-line)!important;
+  background:var(--s-surface2)!important;padding:14px 16px!important;margin:0 0 16px!important;
+  gap:4px!important;display:flex!important;flex-direction:column!important;box-shadow:none!important}
+.team-login-card .file-title{font-size:15px!important;font-weight:800!important;color:var(--s-ink)!important;
+  line-height:1.35!important;letter-spacing:-.01em!important}
+.team-login-card .file-fact{font-size:11px!important;color:var(--s-dim)!important;
+  font-variant-numeric:tabular-nums!important;line-height:1.45!important;margin:0!important}
+.team-login-card .file-intro{font-size:11.5px!important;color:var(--s-dim2)!important;line-height:1.5!important;margin:0!important}
+
+/* Schedule tab: one scale with the rest of the trial */
+.team-sched{gap:14px!important}
+.team-sched-title{font-size:20px!important;font-weight:800!important;letter-spacing:-.02em!important;color:var(--s-ink)!important}
+.team-sched-sub,.team-week-note{font-size:11px!important;line-height:1.6!important;color:var(--s-dim)!important}
+.team-sched-head{padding:0!important}
+.team-sched-shift-num{font-size:22px!important;font-weight:800!important;line-height:1.15!important;
+  color:var(--s-acc)!important;letter-spacing:-.02em!important}
+.team-sched-shift-label{font-size:9px!important;font-weight:800!important;letter-spacing:.14em!important;
+  text-transform:uppercase!important;color:var(--s-dim)!important}
+.team-sched-day-title,.team-sched-day{font-size:9.5px!important;font-weight:800!important;
+  letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--s-acc)!important}
+.team-sched-group{gap:6px!important;padding-inline-start:10px!important}
+.team-sched-group-label{font-size:9.5px!important;font-weight:800!important;letter-spacing:.12em!important;
+  text-transform:uppercase!important;color:var(--s-dim)!important}
+.team-sched-name{font-size:14.5px!important;font-weight:700!important;line-height:1.35!important;color:var(--s-ink)!important}
+.team-sched-meta{font-size:11px!important;line-height:1.45!important;color:var(--s-dim)!important;
+  font-variant-numeric:tabular-nums!important}
+.team-sched-today{font-size:9px!important;font-weight:800!important;letter-spacing:.1em!important;
+  padding:2px 7px!important;border-radius:999px!important;background:var(--s-acc)!important;color:#0a0e1a!important}
+.team-sched-count{font-size:11px!important;color:var(--s-dim)!important;font-variant-numeric:tabular-nums!important}
+.team-day{font-size:11.5px!important;min-height:34px!important;border:0!important;border-radius:12px!important;
+  background:var(--s-surface)!important;color:var(--s-dim)!important;padding:0 10px!important}
+.team-day-num{font-size:15px!important;font-weight:800!important;color:var(--s-ink)!important}
+.team-day-name{font-size:8.5px!important;font-weight:700!important;letter-spacing:.1em!important;
+  text-transform:uppercase!important;color:var(--s-dim2)!important}
+.team-day-on{background:var(--s-acc-soft)!important;color:var(--s-acc)!important;border:0!important}
+.team-day-today{box-shadow:inset 0 0 0 1.5px var(--s-acc)!important}
+.team-day-today .team-day-num{color:var(--s-acc)!important}
+.team-grid th,.team-grid td{font-size:10.5px!important;padding:6px 5px!important}
+.team-grid{font-size:10.5px!important}
+.team-week{background:var(--s-surface)!important;border-radius:var(--s-r)!important;padding:14px!important;gap:10px!important}
+
+/* Schedule subtree: nothing may push the page wider than the phone */
+.team-sched,.team-sched *,.team-leave,.team-leave *{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+.team-sched p,.team-sched span,.team-sched div,.team-leave p,.team-leave span,.team-leave div{
+  white-space:normal!important;overflow-wrap:anywhere!important}
+.team-sched-title{font-size:20px!important;line-height:1.25!important;font-weight:800!important;white-space:normal!important}
+.team-sched-sub{font-size:11px!important;line-height:1.55!important;color:var(--s-dim)!important}
+.team-sched-day-title{font-size:9.5px!important;line-height:1.4!important;white-space:normal!important}
+.team-days{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px!important;overflow:visible!important}
+.team-day{min-width:0!important;padding:0 3px!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:1px!important}
+.team-leave{background:var(--s-surface)!important;border-radius:var(--s-r)!important;padding:14px!important;margin:12px 0!important}
+.team-leave-head{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:flex-start!important}
+.team-leave-title{font-size:14.5px!important;font-weight:800!important;color:var(--s-ink)!important}
+.team-leave-window,.team-leave-now,.team-leave-note,.team-leave-empty{font-size:11px!important;line-height:1.55!important;color:var(--s-dim)!important}
+.team-leave-label{font-size:9px!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--s-dim2)!important}
+.team-leave-week,.team-leave-days,.team-leave-form,.team-leave-row{display:flex!important;flex-wrap:wrap!important;gap:6px!important;min-width:0!important}
+.team-leave-open,.team-leave-all,.team-leave-send,.team-leave-withdraw,.team-leave-done{
+  font-size:11.5px!important;font-weight:700!important;border-radius:11px!important;padding:8px 12px!important}
+.team-leave-open,.team-leave-send,.team-leave-done{background:var(--s-acc)!important;color:#0a0e1a!important;border:0!important}
+.team-leave-all,.team-leave-withdraw{background:var(--s-surface2)!important;color:var(--s-dim)!important;border:0!important}
+.team-leave-day-num{font-size:11px!important;color:var(--s-ink)!important}
+.team-leave-who,.team-leave-id,.team-leave-row-note{font-size:11px!important;color:var(--s-dim)!important}
+
+/* hard fit: nothing inside the app may exceed the viewport */
+.team-shell,.team-shell *{box-sizing:border-box!important}
+.team-shell *{min-width:0!important;max-width:100%!important}
+.team-body,.team-panel{overflow-x:hidden!important;max-width:100%!important}
+.team-sched,.team-sched *,.team-leave,.team-leave *{overflow-wrap:break-word!important;word-break:normal!important}
+.team-sched-sub,.team-sched-title,.team-sched-day-title,.team-leave-window,.team-leave-note{overflow-wrap:break-word!important}
+.team-leave-head{display:flex!important;flex-wrap:wrap!important;gap:10px!important;align-items:flex-start!important}
+.team-leave-head>*{min-width:0!important;flex:1 1 60%!important}
+.team-leave-head>div:last-child,.team-leave-nav,.team-leave-week-nav{flex:0 0 auto!important}
+.team-leave-head button{flex:0 0 auto!important;width:38px!important;height:38px!important;padding:0!important;
+  border-radius:11px!important;background:var(--s-surface2)!important;color:var(--s-dim)!important;border:0!important}
+.team-sched-person,.team-sched-group{max-width:100%!important;min-width:0!important;overflow-wrap:break-word!important}
+.team-sched-name{white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important}
+.team-sched-shift-num,.team-sched-shift-label{white-space:normal!important}
+.team-sched-group{border-inline-start:2px solid var(--s-line2)!important;padding-inline-start:9px!important}
+.team-grid{max-width:none!important}
+
+/* the scroll containers were clipping the tab: let it wrap instead */
+.team-sched,.team-days,.team-week-scroll,.team-kpi-row,.team-body,.team-panel,.team-week{
+  overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important}
+.team-seatplan{overflow-x:auto!important}
+.team-days{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;width:100%!important}
+.team-day{width:auto!important;flex:initial!important}
+.team-sched-group,.team-sched-person,.team-sched-name,.team-sched-day,.team-sched-head{width:auto!important;max-width:100%!important}
+
+/* Schedule tab, corrected scope: the day row and the leave block are siblings of .team-sched,
+   both under .team-panel, so the fit rules live at .team-panel and reach everything. */
+.team-panel .team-sched,.team-panel .team-days,.team-panel .team-leave,.team-panel .team-sched-day,
+.team-panel .team-sched-group,.team-panel .team-sched-person,.team-panel .team-sched-head,
+.team-panel .team-sched-name,.team-panel .team-sched-meta,.team-panel .team-sched-sub,
+.team-panel .team-sched-title,.team-panel .team-sched-day-title,.team-panel .team-leave *{
+  min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+.team-panel .team-days{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  gap:4px!important;width:100%!important;max-width:100%!important;overflow:visible!important}
+.team-panel .team-day{min-width:0!important;width:auto!important;flex:0 1 auto!important;padding:8px 2px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:2px!important;border:0!important;border-radius:11px!important;background:var(--s-surface)!important;
+  color:var(--s-dim)!important;white-space:nowrap!important;overflow:hidden!important}
+.team-panel .team-day-name,.team-panel .team-day-num{white-space:nowrap!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;max-width:100%!important;display:block!important;text-align:center!important}
+.team-panel .team-day-on{background:var(--s-acc-soft)!important;color:var(--s-acc)!important}
+.team-panel .team-day-today{box-shadow:inset 0 0 0 1.5px var(--s-acc)!important}
+.team-panel .team-sched-title{white-space:normal!important;overflow-wrap:break-word!important}
+.team-panel .team-sched-sub{white-space:normal!important;overflow-wrap:break-word!important}
+.team-panel .team-sched-name{white-space:normal!important;overflow-wrap:break-word!important;flex-wrap:wrap!important}
+.team-panel .team-sched-shift-num,.team-panel .team-sched-shift-label{white-space:nowrap!important;max-width:100%!important}
+.team-panel .team-sched-group{border-inline-start:2px solid var(--s-line2)!important;padding-inline-start:9px!important}
+.team-panel .team-leave-head{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:flex-start!important}
+.team-panel .team-leave-head>*{min-width:0!important;flex:1 1 auto!important}
+.team-panel .team-leave-weeks{flex:0 0 auto!important;display:flex!important;gap:6px!important}
+.team-panel .team-leave-head button{width:36px!important;height:36px!important;padding:0!important;flex:0 0 auto!important;
+  border-radius:10px!important;background:var(--s-surface2)!important;color:var(--s-acc)!important;border:0!important}
+.team-panel .team-leave-window,.team-panel .team-leave-note,.team-panel .team-leave-empty{white-space:normal!important;overflow-wrap:break-word!important}
+.team-panel .team-sched-count,.team-panel .team-marks{flex-wrap:wrap!important;min-width:0!important;max-width:100%!important}
+
+/* he wants the week-day row to scroll again, inside a tab that fits the screen */
+.team-panel .team-days{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;
+  scroll-snap-type:x proximity!important;scrollbar-width:none!important;-ms-overflow-style:none!important;
+  width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding:0 0 2px!important}
+.team-panel .team-days::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.team-panel .team-day{flex:0 0 auto!important;min-width:64px!important;width:auto!important;
+  scroll-snap-align:start!important;padding:8px 12px!important;white-space:nowrap!important;overflow:visible!important}
+.team-panel .team-day-name,.team-panel .team-day-num{overflow:visible!important;text-overflow:clip!important}
+.team-panel,.team-panel>*{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+.team-panel .team-sched,.team-panel .team-leave,.team-panel .team-sched-day{width:100%!important;max-width:100%!important}
+
+/* day-row scroller, verbatim form */
+.team-panel .team-days{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;scroll-snap-type:x proximity!important;gap:6px!important;padding-bottom:4px!important;max-width:100%!important}
+.team-panel .team-days .team-day{flex:0 0 auto!important;min-width:58px!important;scroll-snap-align:start!important}
+.team-panel .team-days::-webkit-scrollbar{display:none!important}
+
+/* whole-week table scrolls inside its own box instead of being clipped */
+.team-panel .team-week,.team-panel .team-week-scroll{max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.team-panel .team-week-scroll{display:block!important;overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;-ms-overflow-style:none!important;width:100%!important}
+.team-panel .team-week-scroll::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.team-panel .team-week-scroll .team-grid{max-width:none!important;width:max-content!important;min-width:100%!important}
+/* leave head: text shrinks, arrows stay inside the panel */
+.team-panel .team-leave-head{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:8px!important}
+.team-panel .team-leave-head>div:first-child{flex:1 1 62%!important;min-width:0!important;max-width:100%!important}
+.team-panel .team-leave-head>div:not(:first-child){flex:0 0 auto!important;display:flex!important;gap:6px!important;margin-inline-start:auto!important}
+.team-panel .team-leave-head button{width:36px!important;height:36px!important;padding:0!important;flex:0 0 auto!important;
+  border-radius:10px!important;background:var(--s-surface2)!important;color:var(--s-acc)!important;border:0!important}
+/* day row stays a scroller and keeps its own box: nothing may bleed out of it */
+.team-panel .team-days{position:relative!important;isolation:isolate!important;overflow-y:hidden!important;
+  height:auto!important;min-height:0!important}
+.team-panel .team-day{position:static!important;transform:none!important;float:none!important}
+.team-panel .team-sched-day,.team-panel .team-week,.team-panel .team-leave{position:relative!important;z-index:0!important;clear:both!important}
+
+/* FINAL Schedule layout per his spec: seven days side by side, only the whole-week table scrolls */
+.team-panel .team-days{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px!important;
+  overflow:visible!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+  position:static!important;isolation:auto!important}
+.team-panel .team-days .team-day{min-width:0!important;padding:6px 2px!important;display:flex!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;
+  overflow:hidden!important;border-radius:10px!important;background:var(--s-surface)!important;color:var(--s-dim)!important}
+.team-panel .team-days .team-day-name{font-size:8px!important;font-weight:700!important;letter-spacing:.08em!important;
+  text-transform:uppercase!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important}
+.team-panel .team-days .team-day-num{font-size:13px!important;font-weight:800!important;color:var(--s-ink)!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important}
+.team-panel .team-days .team-day-on{background:var(--s-acc-soft)!important;color:var(--s-acc)!important}
+.team-panel .team-days .team-day-today{box-shadow:inset 0 0 0 1.5px var(--s-acc)!important}
+.team-panel .team-days .team-day-today .team-day-num{color:var(--s-acc)!important}
+
+.team-panel .team-week-scroll{display:block!important;overflow-x:auto!important;overflow-y:hidden!important;
+  min-width:0!important;max-width:100%!important;-webkit-overflow-scrolling:touch!important;
+  scrollbar-width:none!important;-ms-overflow-style:none!important}
+.team-panel .team-week-scroll::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.team-panel .team-week-scroll .team-grid{width:max-content!important;min-width:520px!important;max-width:none!important}
+
+/* annual leave: one compact card */
+.team-panel .team-leave{padding:10px 12px!important;gap:6px!important;border-radius:14px!important}
+.team-panel .team-leave-head{gap:6px!important;align-items:center!important;flex-wrap:nowrap!important}
+.team-panel .team-leave-head>div:first-child{flex:1 1 auto!important;min-width:0!important}
+.team-panel .team-leave-head>div:not(:first-child){flex:0 0 auto!important;display:flex!important;gap:4px!important}
+.team-panel .team-leave-head button{width:30px!important;height:30px!important;font-size:14px!important;padding:0!important;
+  flex:0 0 auto!important;border-radius:9px!important;background:var(--s-surface2)!important;color:var(--s-acc)!important;border:0!important}
+.team-panel .team-leave-title{font-size:13px!important;font-weight:800!important;line-height:1.3!important}
+.team-panel .team-leave-window{font-size:10.5px!important;line-height:1.45!important;color:var(--s-dim)!important}
+.team-panel .team-leave-note{font-size:9px!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--s-dim2)!important}
+.team-panel .team-leave-empty{font-size:10.5px!important;color:var(--s-dim2)!important}
+
+/* the panel itself may not scroll: anything wider than it lives in an inner scroller */
+.team-panel{overflow:hidden!important}
+.team-panel .team-week{overflow:hidden!important;max-width:100%!important;min-width:0!important}
+
+/* PHONE WIDTH: nothing may be wider than the viewport */
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+.team-shell{display:block!important;grid-template-columns:none!important;width:100%!important;max-width:430px!important;min-width:0!important;box-sizing:border-box!important;margin:0 auto!important}
+.team-shell>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+.team-body,.team-panel,.team-sched,.team-sched-head,.team-days,.team-leave{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+.team-panel .team-days{width:100%!important}
+.team-panel .team-leave-head{display:flex!important;align-items:center!important;gap:6px!important;width:100%!important;min-width:0!important;flex-wrap:nowrap!important}
+.team-panel .team-leave-head>div{min-width:0!important;flex:1 1 auto!important;overflow:hidden!important}
+.team-panel .team-leave-title,.team-panel .team-leave-window{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.team-panel .team-leave-head button{flex:0 0 30px!important;width:30px!important;height:30px!important;min-width:30px!important}
+
+/* PHONE WIDTH 2: full-bleed header exactly to the edges, leave window wraps to two lines */
+.team-appbar{margin-left:-14px!important;margin-right:-14px!important;width:calc(100% + 28px)!important;max-width:100vw!important;box-sizing:border-box!important}
+.team-panel .team-leave-window{white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important}
+
+/* PHONE WIDTH 3: header stays inside the shell, never bleeds past an edge */
+.team-appbar{position:static!important;left:auto!important;right:auto!important;margin:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding:0 0 10px!important}
+
+/* WHOLE WEEK: the name column stays put, opaque, above the day columns */
+.team-panel .team-week-scroll .team-grid .team-grid-name{position:sticky!important;left:0!important;inset-inline-start:0!important;z-index:6!important;background:#131a2b!important;box-shadow:inset -1px 0 0 #243049!important;min-width:118px!important;max-width:118px!important}
+.team-panel .team-week-scroll .team-grid thead th.team-grid-name{z-index:8!important;background:#1b2438!important;box-shadow:inset -1px 0 0 #243049,inset 0 -1px 0 #243049!important}
+.team-panel .team-week-scroll .team-grid tbody tr:nth-child(even) .team-grid-name{background:#101625!important}
+
+/* WHOLE WEEK: snap to a column edge so no half column is left showing beside the name */
+.team-panel .team-week-scroll{scroll-snap-type:x proximity!important;scroll-padding-left:118px!important}
+.team-panel .team-week-scroll .team-grid td:not(.team-grid-name),.team-panel .team-week-scroll .team-grid th:not(.team-grid-name){scroll-snap-align:start!important}

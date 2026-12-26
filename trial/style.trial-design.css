@@ -1,0 +1,94 @@
+/* Trial design pass: entrance and touch polish only. Nothing here changes
+   layout, colour or wording; removing this file returns the trial exactly
+   to how it looked before. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes trialRise {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes trialRowRise {
+    from { opacity: 0; transform: translateY(3px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Each block inside a tab arrives just after the one above it, so a tab
+     change reads as the page settling rather than snapping. */
+  .team-panel > * {
+    animation: trialRise .26s cubic-bezier(.22,.61,.36,1) both;
+  }
+  .team-panel > *:nth-child(1) { animation-delay: 0ms; }
+  .team-panel > *:nth-child(2) { animation-delay: 35ms; }
+  .team-panel > *:nth-child(3) { animation-delay: 70ms; }
+  .team-panel > *:nth-child(4) { animation-delay: 105ms; }
+  .team-panel > *:nth-child(5) { animation-delay: 140ms; }
+  .team-panel > *:nth-child(n+6) { animation-delay: 170ms; }
+
+  /* Rows in a list follow the same rhythm, capped so a long list never
+     feels slow. */
+  .team-list .team-row {
+    animation: trialRowRise .2s ease-out both;
+  }
+  .team-list .team-row:nth-child(2) { animation-delay: 25ms; }
+  .team-list .team-row:nth-child(3) { animation-delay: 50ms; }
+  .team-list .team-row:nth-child(4) { animation-delay: 75ms; }
+  .team-list .team-row:nth-child(5) { animation-delay: 100ms; }
+  .team-list .team-row:nth-child(n+6) { animation-delay: 120ms; }
+}
+
+/* Press feedback: a tap should feel like it landed. */
+.team-tile:active,
+.team-tab:active,
+.team-row:active {
+  transform: translateY(1px);
+}
+.team-tile,
+.team-tab,
+.team-row {
+  transition: transform .12s ease, background-color .16s ease, color .16s ease;
+}
+
+/* Empty states read as part of the page instead of stray lines of text. */
+.team-q-empty {
+  padding: 20px 16px;
+  border: 1px dashed rgba(217, 180, 99, .28);
+  border-radius: 12px;
+  background: rgba(217, 180, 99, .04);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ds-ink-2, #b9aca3);
+}
+.team-q-empty + .team-q-empty {
+  margin-top: 10px;
+}
+
+/* Quality reached from Performance */
+.team-q-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 14px;
+  padding: 9px 14px;
+  border: 1px solid var(--ds-line, rgba(255, 255, 255, 0.14));
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+.team-q-open:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.team-q-open:active {
+  transform: translateY(1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .team-q-open {
+    transition: none;
+  }
+  .team-q-open:active {
+    transform: none;
+  }
+}

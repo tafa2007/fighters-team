@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta http-equiv="cache-control" content="no-store" />
+<meta http-equiv="pragma" content="no-cache" />
+<meta http-equiv="expires" content="0" />
+<meta name="theme-color" content="#15100f" />
+<script src="live-data-bridge.js?v=18"></script>
+<script>
+(function(){try{if(!//trial//.test(location.pathname))return;if(!('serviceWorker' in navigator))return;navigator.serviceWorker.getRegistrations().then(function(rs){var hit=false;rs.forEach(function(r){var sc=r.scope||'';if(sc.indexOf('/fighters-team/trial/')!==-1||sc.indexOf('/fighters-team/')!==-1){hit=true;r.unregister();}});if(hit&&!sessionStorage.getItem('swcleared')){sessionStorage.setItem('swcleared','1');caches.keys().then(function(k){k.forEach(function(n){caches.delete(n);});}).then(function(){location.reload();});}});}catch(e){}})();
+</script>
+
+<script>(function(){var m=(location.search.match(/[?&]theme=([abcd])(?:&|$)/)||[])[1];if(!m)return;
+document.documentElement.setAttribute('data-theme',m);
+var l=document.createElement('link');l.rel='stylesheet';l.href='theme-'+m+'.css?v=10';document.head.appendChild(l);})();</script>
+<title>Fighters Team — TRIAL</title>
+<link rel="stylesheet" href="style.2616a5cea7.css">
+<link rel="stylesheet" href="style.trial-design.css?v=3">
+<link rel="stylesheet" href="style.signal.22.css">
+<link rel="stylesheet" href="style.trial-fix.css?v=1">
+<script src="update-banner.js?v=4"></script>
+<style>
+  .trial-updates-host{position:fixed;top:8px;left:0;right:0;z-index:90;display:flex;justify-content:center;
+    padding:0 8px;pointer-events:none}
+  .trial-updates-host .team-release{pointer-events:auto;width:100%;max-width:430px;margin:0;background:#241d16;
+    max-height:50vh;overflow-y:auto;padding:10px 12px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+  .trial-updates .team-release-title{font-size:14px}
+  .trial-updates .team-release-list{margin:2px 0;font-size:12.5px;line-height:1.5}
+  .trial-updates .team-release-go{border-radius:10px;padding:10px 14px;background:#f2c45f;
+    color:#1a1210;font-size:13px;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="app.js?v=22"></script>
+<script>
+(function(){
+  function tok(){ try { var v=JSON.parse(localStorage.getItem('team-session.v2')||'{}'); return v && v.token ? v.token : ''; } catch(e){ return ''; } }
+  var busy=false, done=false, tries=0;
+  function load(){
+    if(busy || done) return;
+    var t=tok(); if(!t || !window.__PERF) return;
+    busy=true; tries++;
+    fetch('https://ggvcztffnvbhesuwgqxr.supabase.co/rest/v1/performance?select=*', { headers: { apikey: 'sb_publishable_tYj13XIrsEiRROsipcNfsg_aiimGWQv', Authorization: 'Bearer ' + t } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(rows){
+        busy=false;
+        if(!rows || !rows.length || !window.__PERF) return;
+        if(window.__PERF.length) { done=true; return; }
+        rows.forEach(function(x){
+          window.__PERF.push({ id: x.member_id, name: x.name, teamLeader: x.team_leader, exceedingBreak: x.exceeding_break, productivity: x.productivity, surveys: x.surveys, csat: x.csat, itProblem: x.it_problem, followUp: x.follow_up, training: x.training, nrWoBreak: x.nr_wo_break, adherence: x.adherence, wc: x.wc, aht: x.aht, tardiness: x.tardiness });
+        });
+        done=true;
+        if(window.__noticeSeen) window.__noticeSeen('perf', rows);
+        document.dispatchEvent(new Event('visibilitychange'));
+      }).catch(function(){ busy=false; });
+  }
+  setInterval(function(){ if(!done && tries < 120) load(); }, 2000);
+  document.addEventListener('visibilitychange', load);
+  window.addEventListener('focus', load);
+  window.addEventListener('load', function(){ setTimeout(load, 800); });
+})();
+</script>
+<script>
+(function(){
+  function tok(){ try { var v=JSON.parse(localStorage.getItem('team-session.v2')||'{}'); return v && v.token ? v.token : ''; } catch(e){ return ''; } }
+  var busy=false, done=false, tries=0;
+  function load(){
+    if(done || busy) return;
+    var t=tok(); if(!t) return;
+    busy=true; tries++;
+    fetch('https://ggvcztffnvbhesuwgqxr.supabase.co/rest/v1/quality_summary?select=*', { headers: { apikey: 'sb_publishable_tYj13XIrsEiRROsipcNfsg_aiimGWQv', Authorization: 'Bearer ' + t } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(rows){
+        busy=false;
+        if(!rows || !rows.length) return;
+        /* The bridge fills the same list from the sheet. Only this loader's
+           rows are used when it has not, and they replace rather than add:
+           two answers used to stack up (42 rows for 14 people). */
+        var arr = window.__QUALITY_SUMMARY = window.__QUALITY_SUMMARY || [];
+        arr.length = 0;
+        rows.forEach(function(x){ arr.push({ label: x.label, name: x.name, id: x.member_id, compliance: x.compliance, endUser: x.end_user, business: x.business, nonCritical: x.non_critical, evaluations: x.evaluations, sumCompliance: x.sum_compliance, sumEndUser: x.sum_end_user, sumBusiness: x.sum_business, sumNonCritical: x.sum_non_critical, summary: !!x.is_summary }); });
+        done=true;
+        if(window.__noticeSeen) window.__noticeSeen('quality', rows);
+        document.dispatchEvent(new Event('visibilitychange'));
+      }).catch(function(){ busy=false; });
+  }
+  setInterval(function(){ if(!done && tries<120) load(); }, 2000);
+  document.addEventListener('visibilitychange', load);
+  window.addEventListener('load', function(){ setTimeout(load, 800); });
+})();
+</script>
+
+<style>
+  .trial-notice{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;gap:12px;
+    padding:14px 16px;background:#241c19;border-top:1px solid rgba(217,180,99,.45);
+    color:#f7f1e8;font:inherit;font-size:14px;line-height:1.4;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+  .trial-notice[data-show="1"]{display:flex}
+  .trial-notice-text{flex:1 1 auto;min-width:0}
+  .trial-notice-go{border:0;border-radius:10px;padding:8px 12px;background:#f2c45f;color:#1a1210;
+    font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .trial-notice-x{border:0;background:none;color:#9c8d84;font:inherit;font-size:20px;line-height:1;
+    padding:4px 6px;cursor:pointer}
+</style>
+<script>
+/* The app tells the team what landed, once per push, in the same words the
+   phone notification uses. The line sits above the content so it is seen on
+   whichever tab is open, and it opens that tab when tapped. */
+(function(){
+  var KEY='trial-notice.v1';
+  function tabFor(kind){ return kind==='quality' ? 'quality' : 'perf'; }
+  function sentence(kind){
+    return kind==='quality'
+      ? 'New quality feedback has arrived. Open Quality to read it.'
+      : 'Your latest performance is posted. Open Performance to see it.';
+  }
+  function stamp(rows){
+    var s='';
+    for (var i=0;i<rows.length;i++){ s+=rows[i].member_id+'|'+(rows[i].productivity||rows[i].compliance||'')+';'; }
+    var h=0; for (var j=0;j<s.length;j++){ h=(h*31+s.charCodeAt(j))%2147483647; }
+    return rows.length+':'+h;
+  }
+  function build(){
+    var el=document.createElement('div');
+    el.className='trial-notice';
+    el.innerHTML='<span class="trial-notice-text"></span><button type="button" class="trial-notice-go">Open</button><button type="button" class="trial-notice-x" aria-label="Dismiss">&times;</button>';
+    document.body.appendChild(el);
+    return el;
+  }
+  var el=null, current='';
+  function show(kind){
+    current=kind;
+    if(!el) el=build();
+    el.querySelector('.trial-notice-text').textContent=sentence(kind);
+    el.setAttribute('data-show','1');
+    el.querySelector('.trial-notice-go').onclick=function(){
+      location.hash='#tab='+tabFor(kind);
+      hide();
+      location.reload();
+    };
+    el.querySelector('.trial-notice-x').onclick=hide;
+  }
+  function hide(){ if(el) el.setAttribute('data-show','0'); }
+  window.__trialNotice=show;
+  window.__noticeSeen=function(kind,rows){
+    try{
+      if(!rows||!rows.length) return;
+      var value=stamp(rows);
+      var held=JSON.parse(localStorage.getItem(KEY)||'{}');
+      var was=held[kind];
+      held[kind]=value;
+      localStorage.setItem(KEY,JSON.stringify(held));
+      if (was && was!==value) show(kind);
+    }catch(e){}
+  };
+})();
+</script>
+<script src="kpi-calculator.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+{
+ "updated": "2026-12-23T23:55:00+02:00",
+ "updates": [
+  {
+   "id": "2026-12-23-175",
+   "kind": "app",
+   "version": "1.75",
+   "date": "23 Dec 2026",
+   "changes": [
+    "The phone app now carries the 23 Dec performance numbers and the new calls and working days inside itself, so it shows the same figures as the trial page",
+    "Trial app 1.75"
+   ]
+  },
+  {
+   "id": "2026-12-23-data-perf",
+   "kind": "data",
+   "date": "23 Dec 2026",
+   "changes": [
+    "Performance numbers refreshed from the 23 Dec report: AHT, tardiness, adherence, productivity, C-SAT, surveys and break times for all 12",
+    "Handled calls and working days refreshed, so the KPI tab recalculates on the new figures"
+   ]
+  },
+  {
+   "id": "2026-12-23-174",
+   "kind": "app",
+   "version": "1.74",
+   "date": "23 Dec 2026",
+   "changes": [
+    "The KPI Calculator now sits inside the KPI tab, under a Scores / Calculator switch",
+    "Trial app 1.74"
+   ]
+  },
+  {
+   "id": "2026-12-23-173",
+   "kind": "app",
+   "version": "1.73",
+   "date": "23 Dec 2026",
+   "changes": [
+    "Rejection, Data Accuracy and Quiz always take their full marks and show as assumed",
+    "Trial app 1.73"
+   ]
+  },
+  {
+   "id": "2026-12-23-172",
+   "kind": "app",
+   "version": "1.72",
+   "date": "23 Dec 2026",
+   "changes": [
+    "The admin screen comes from the account that signs in, so no ID is written in the app files",
+    "Non Critical is go/no-go: any non-critical error on Agent Level Quality loses the whole 4",
+    "Trial app 1.72"
+   ]
+  },
+  {
+   "id": "2026-12-23-171",
+   "kind": "app",
+   "version": "1.71",
+   "date": "23 Dec 2026",
+   "changes": [
+    "A KPI Calculator: type the numbers and the score follows the rule sheet",
+    "Trial app 1.71"
+   ]
+  },
+  {
+   "id": "2026-12-23-170",
+   "kind": "app",
+   "version": "1.70",
+   "date": "23 Dec 2026",
+   "changes": [
+    "The admin screen follows the account that signs in, not the team list"
+   ]
+  },
+  {
+   "id": "2026-12-23-169",
+   "kind": "app",
+   "version": "1.69",
+   "date": "23 Dec 2026",
+   "changes": [
+    "The measured line now leaves out the assumed lines, so measured plus assumed always adds up to the total",
+    "Trial app 1.69"
+   ]
+  },
+  {
+   "id": "2026-12-23-168",
+   "kind": "app",
+   "version": "1.68",
+   "date": "23 Dec 2026",
+   "changes": [
+    "The KPI now counts quality errors from Agent Level Quality only",
+    "Quality complaints take their full marks and show as assumed, since the sheet has no complaint figure",
+    "Trial app 1.68"
+   ]
+  },
+  {
+   "id": "2026-12-23-167",
+   "kind": "app",
+   "version": "1.67",
+   "date": "23 Dec 2026",
+   "changes": [
+    "The percentage now sits on the 100-point KPI with the bonus on top, so 139.7 shows as 139.7%",
+    "Agents whose C-SAT is waived show their 130% maximum beside the score",
+    "Trial app 1.67"
+   ]
+  },
+  {
+   "id": "2026-12-23-166",
+   "kind": "app",
+   "version": "1.66",
+   "date": "23 Dec 2026",
+   "changes": [
+    "The KPI tab leads with the percentage, with the score out of 140 underneath",
+    "The bonus tier follows the exact percentage, so 99.8% is 1,500 not 2,000",
+    "The tab waits for the quality data instead of scoring it as full",
+    "Trial app 1.66"
+   ]
+  },
+  {
+   "id": "2026-12-23-165",
+   "kind": "app",
+   "version": "1.65",
+   "date": "23 Dec 2026",
+   "changes": [
+    "Calls and working days now show on every KPI row",
+    "Calls and working days come from the performance report, not from typing",
+    "The KPI Extra tab still wins when it holds a manual number",
+    "Trial app 1.65"
+   ]
+  },
+  {
+   "id": "2026-12-23-164",
+   "kind": "app",
+   "version": "1.64",
+   "date": "23 Dec 2026",
+   "changes": [
+    "KPI tab now follows the BM rule sheet line by line",
+    "C-SAT floor is 5% below target, not 10%",
+    "Bonus AHT pays in tiers: 5, 10, then 15 points below target",
+    "Fewer than 5 surveys waives C-SAT instead of scoring it",
+    "Fewer than 5 working days puts the agent out of rank",
+    "Fewer than 50 calls waives AHT",
+    "Trial app 1.64"
+   ]
+  },
+  {
+   "id": "2026-12-23-159",
+   "kind": "app",
+   "version": "1.59",
+   "date": "23 Dec 2026",
+   "changes": [
+    "Fixed: the page inside the app was being broken by the update banner and showed raw code",
+    "Trial app 1.59 opens straight to the sign-in screen"
+   ]
+  },
+  {
+   "id": "2026-12-23-158",
+   "kind": "app",
+   "version": "1.58",
+   "date": "23 Dec 2026",
+   "changes": [
+    "The page inside the app is now one self-contained file: no outside script, nothing compressed",
+    "Trial app 1.58"
+   ]
+  },
+  {
+   "id": "2026-12-23-157",
+   "kind": "app",
+   "version": "1.57",
+   "date": "23 Dec 2026",
+   "changes": [
+    "The banner no longer has a download button: the new app file comes in the chat",
+    "Trial app 1.57"
+   ]
+  },
+  {
+   "id": "2026-12-23-156",
+   "kind": "app",
+   "version": "1.56",
+   "date": "23 Dec 2026",
+   "changes": [
+    "The Download button in this banner now opens the trial download page, not a code file",
+    "Trial app 1.56"
+   ]
+  },
+  {
+   "id": "2026-12-23-155",
+   "kind": "app",
+   "version": "1.55",
+   "date": "23 Dec 2026",
+   "changes": [
+    "Trial app 1.55: the update banner now shows inside the app",
+    "Sign-in no longer spins forever: it stops after 15 seconds and says why",
+    "The version shown in the header is the real build"
+   ]
+  },
+  {
+   "id": "2026-12-23-banner",
+   "kind": "app",
+   "version": "1.51",
+   "date": "23 Dec 2026",
+   "changes": [
+    "The trial now tells you what changed after every update",
+    "Tap Got it to close; the same update will not come back"
+   ]
+  },
+  {
+   "id": "2026-12-23-kpi",
+   "kind": "app",
+   "version": "1.51",
+   "date": "23 Dec 2026",
+   "changes": [
+    "KPI tab takes AHT and tardiness from the sheet",
+    "Quality period now shows 21 Dec 2026",
+    "Trial app updated to 1.51"
+   ]
+  },
+  {
+   "id": "2026-12-23-data",
+   "kind": "data",
+   "version": "1.50",
+   "date": "23 Dec 2026",
+   "changes": [
+    "Seat plan for 23 Dec",
+    "Performance figures",
+    "Quality rows and comments",
+    "Attendance and shifts",
+    "Members and login credentials"
+   ]
+  }
+ ]
+}

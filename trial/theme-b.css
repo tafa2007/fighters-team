@@ -1,0 +1,164 @@
+/* THEME B — Editorial.
+   Warm paper, black ink, one deep red accent. Serif display type at magazine
+   scale for the numbers and headings, small letterspaced sans for labels, and
+   no cards at all: sections are separated by rules the way a printed page is.
+   The most legible of the three in daylight and the least like a dashboard. */
+
+html[data-theme="b"] .file-card {
+    --bg: #f6f1e7;
+    --bg-2: #f6f1e7;
+    --bg-3: #efe8da;
+    --line: rgba(23, 19, 15, 0.16);
+    --line-2: rgba(23, 19, 15, 0.34);
+    --ink: #17130f;
+    --ink-2: #4a4238;
+    --ink-3: #8a7f70;
+    --amber: #9a1b2e;
+    --amber-soft: #7c1424;
+    --ds-page: #f6f1e7;
+    --ds-ink: #17130f;
+    --ds-ink-2: #4a4238;
+    --ds-ink-3: #8a7f70;
+    --ds-hairline: rgba(23, 19, 15, 0.16);
+    --bm-gold: #9a1b2e;
+    --bm-gold-soft: #7c1424;
+    --file-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    background: #f6f1e7;
+    color: #17130f;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+html[data-theme="b"] body { background: #f6f1e7; color: #17130f; }
+
+html[data-theme="b"] .file-card > .file-header {
+    padding: 26px 20px 18px;
+    background: none;
+    border-bottom: 2px solid #17130f;
+}
+html[data-theme="b"] .file-card .file-title {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 30px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.05; color: #17130f;
+}
+html[data-theme="b"] .file-card .file-fact { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #8a7f70; }
+html[data-theme="b"] .file-card .file-fact bdi { color: #4a4238; font-weight: 600; letter-spacing: 0.16em; }
+html[data-theme="b"] .team-trial-badge { border: 1px solid #9a1b2e; border-radius: 0; background: none; color: #9a1b2e; font-size: 8.5px; letter-spacing: 0.22em; }
+html[data-theme="b"] .file-card .team-databar { margin: 0 20px; padding: 10px 0; border-bottom: 1px solid rgba(23, 19, 15, 0.16); }
+html[data-theme="b"] .team-databar-line { font-size: 10.5px; letter-spacing: 0.02em; color: #8a7f70; }
+html[data-theme="b"] .team-refresh { border-radius: 0; border-color: #17130f; color: #17130f; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; background: none; }
+
+html[data-theme="b"] .team-tabs { gap: 18px; border-bottom: 1px solid rgba(23, 19, 15, 0.16); }
+html[data-theme="b"] .team-tab {
+    flex: 0 0 auto; min-height: 40px; padding: 12px 0; margin-bottom: -1px;
+    color: #8a7f70; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+}
+html[data-theme="b"] .team-tab::before { display: none; }
+html[data-theme="b"] .team-tab::after { inset-inline: 0; height: 3px; border-radius: 0; background: #9a1b2e; opacity: 0; }
+html[data-theme="b"] .team-tab-on { background: none; color: #17130f; font-weight: 700; }
+html[data-theme="b"] .team-tab-on::after { opacity: 1; }
+
+html[data-theme="b"] .team-panel { padding: 0 20px; gap: 22px; padding-top: 20px; padding-bottom: 10px; }
+html[data-theme="b"] .team-panel::before { display: none; }
+
+/* Today */
+html[data-theme="b"] .today { gap: 22px; }
+html[data-theme="b"] .today-head { gap: 8px; padding-bottom: 2px; }
+html[data-theme="b"] .today-eyebrow { font-size: 9.5px; letter-spacing: 0.22em; color: #9a1b2e; }
+html[data-theme="b"] .today-title {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 36px; font-weight: 600; line-height: 1.02; letter-spacing: -0.025em; color: #17130f;
+}
+html[data-theme="b"] .today-seat {
+    display: block; padding: 16px 0 14px; border: 0; border-top: 3px solid #17130f; border-bottom: 1px solid rgba(23, 19, 15, 0.16);
+    border-radius: 0; background: none;
+}
+html[data-theme="b"] .today-seat-main { gap: 4px; }
+html[data-theme="b"] .today-seat-label { font-size: 9px; letter-spacing: 0.22em; color: #8a7f70; }
+html[data-theme="b"] .today-seat-value {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 54px; font-weight: 500; line-height: 0.98; letter-spacing: -0.03em; color: #17130f;
+}
+html[data-theme="b"] .today-seat-none { font-size: 30px; }
+html[data-theme="b"] .today-seat-meta { margin-top: 8px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #8a7f70; }
+html[data-theme="b"] .today-chip { border: 1px solid #9a1b2e; border-radius: 0; background: none; color: #9a1b2e; font-size: 8.5px; letter-spacing: 0.18em; padding: 3px 7px; }
+html[data-theme="b"] .today-chip-alert { animation: none; }
+
+/* Stats: three numerals under a rule, like a masthead deck. */
+html[data-theme="b"] .today-stats { gap: 0; border-top: 1px solid #17130f; border-bottom: 1px solid rgba(23, 19, 15, 0.16); }
+html[data-theme="b"] .today-stat { padding: 14px 0 12px; border: 0; border-radius: 0; background: none; }
+html[data-theme="b"] .today-stat + .today-stat { border-inline-start: 1px solid rgba(23, 19, 15, 0.16); padding-inline-start: 14px; }
+html[data-theme="b"] .today-stat-value {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 38px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; color: #17130f;
+}
+html[data-theme="b"] .today-stat-of { font-size: 15px; color: #8a7f70; }
+html[data-theme="b"] .today-stat-label { margin-top: 6px; font-size: 8.5px; letter-spacing: 0.2em; font-weight: 600; color: #8a7f70; }
+html[data-theme="b"] .today-stat-alert .today-stat-value { color: #9a1b2e; }
+
+html[data-theme="b"] .today-block { padding: 16px 0 0; border: 0; border-top: 1px solid #17130f; border-radius: 0; background: none; gap: 10px; }
+html[data-theme="b"] .today-block-title { font-size: 9px; letter-spacing: 0.22em; font-weight: 600; color: #8a7f70; }
+html[data-theme="b"] .today-link { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #9a1b2e; font-weight: 600; }
+html[data-theme="b"] .today-note { font-size: 12px; line-height: 1.65; color: #6b6257; }
+html[data-theme="b"] .today-mine { font-size: 12px; color: #4a4238; }
+html[data-theme="b"] .today-quality-value {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 40px; font-weight: 500; color: #17130f;
+}
+html[data-theme="b"] .today-bar { background: rgba(23, 19, 15, 0.1); border-radius: 0; }
+html[data-theme="b"] .today-bar-part { border-radius: 0; }
+html[data-theme="b"] .today-rowlink { border: 0; border-top: 1px solid rgba(23, 19, 15, 0.16); border-radius: 0; padding: 14px 0; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #4a4238; }
+html[data-theme="b"] .today-actions { grid-template-columns: 1fr auto; gap: 12px; margin-top: 6px; }
+html[data-theme="b"] .today-primary { min-height: 48px; border-radius: 0; background: #17130f; color: #f6f1e7; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+html[data-theme="b"] .today-secondary { min-height: 48px; border: 0; border-bottom: 2px solid #17130f; border-radius: 0; color: #17130f; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; padding: 0 4px; }
+
+/* Performance: a printed record with ruled columns. */
+html[data-theme="b"] .team-p { gap: 18px; }
+html[data-theme="b"] .team-p-title {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 28px; font-weight: 600; letter-spacing: -0.02em; color: #17130f;
+}
+html[data-theme="b"] .team-p-period { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a7f70; }
+html[data-theme="b"] .team-p-list { gap: 0; border-top: 1px solid #17130f; }
+html[data-theme="b"] .team-p-card { padding: 16px 0 18px; border: 0; border-bottom: 1px solid rgba(23, 19, 15, 0.2); border-radius: 0; background: none; gap: 14px; }
+html[data-theme="b"] .team-p-name { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; color: #17130f; }
+html[data-theme="b"] .team-p-idchip { font-size: 9.5px; letter-spacing: 0.18em; color: #9a1b2e; }
+html[data-theme="b"] .team-p-meta { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #8a7f70; }
+html[data-theme="b"] .team-p-grid { grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+html[data-theme="b"] .team-p-figure { gap: 2px; }
+html[data-theme="b"] .team-p-label { font-size: 8px; letter-spacing: 0.18em; color: #8a7f70; }
+html[data-theme="b"] .team-p-value {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 19px; font-weight: 500; color: #17130f; text-shadow: none; font-variant-numeric: tabular-nums;
+}
+
+html[data-theme="b"] .team-input { border-radius: 0; border-color: #17130f; background: none; color: #17130f; font-size: 13px; }
+html[data-theme="b"] .team-search .team-input { font-size: 13px; }
+html[data-theme="b"] .team-section-label { font-size: 9px; letter-spacing: 0.2em; color: #8a7f70; }
+html[data-theme="b"] .team-row { border-bottom: 1px solid rgba(23, 19, 15, 0.14); }
+html[data-theme="b"] .team-row-name { font-size: 14px; }
+html[data-theme="b"] .team-row-seat { color: #9a1b2e; font-weight: 600; }
+html[data-theme="b"] { color-scheme: light; }
+
+/* Mobile: a ruled masthead rail, not a stack of tiles. */
+html[data-theme="b"] .team-nav-top { flex-direction: row; gap: 14px; margin: 0 0 6px; border-bottom: 1px solid rgba(23, 19, 15, 0.16); overflow-x: auto; }
+html[data-theme="b"] .team-nav-top .team-tile {
+    flex: 0 0 auto; min-height: 38px; padding: 11px 0; border: 0; border-radius: 0; background: none;
+    justify-content: center; gap: 0; color: #8a7f70;
+    font-size: 8.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+}
+html[data-theme="b"] .team-nav-top .team-tile::before { display: none; }
+html[data-theme="b"] .team-nav-top .team-tile-on { border: 0; background: none; color: #17130f; box-shadow: inset 0 -3px 0 #9a1b2e; }
+html[data-theme="b"] .team-bar-space { display: none; }
+
+/* The sub-header bar belongs to the paper, not to a dark chrome strip. */
+html[data-theme="b"] .team-appbar { background: #efe8da; color: #17130f; border-bottom: 1px solid rgba(23, 19, 15, 0.16); }
+html[data-theme="b"] .team-appbar-name { color: #17130f; font-weight: 700; letter-spacing: 0.14em; }
+html[data-theme="b"] .team-appbar-section { color: #9a1b2e; font-weight: 700; letter-spacing: 0.14em; }
+html[data-theme="b"] .team-appbar-sep, html[data-theme="b"] .team-appbar-right { color: #8a7f70; }
+html[data-theme="b"] .team-nav-top { background: #efe8da; padding-inline: 14px; margin-inline: -14px; }
+html[data-theme="b"] .team-databar { background: none; }
+html[data-theme="b"] .team-nav, html[data-theme="b"] .team-nav-top, html[data-theme="b"] .team-nav-top .team-tile { background: #efe8da; }
+html[data-theme="b"] .team-nav-top .team-tile-on { background: #f6f1e7; }
+html[data-theme="b"] .team-seg { background: none; border: 0; border-bottom: 1px solid rgba(23,19,15,0.16); border-radius: 0; padding: 0; gap: 18px; justify-content: flex-start; }
+html[data-theme="b"] .team-seg-btn { border-radius: 0; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #8a7f70; padding: 8px 0; }
+html[data-theme="b"] .team-seg-on { background: none; color: #17130f; box-shadow: inset 0 -2px 0 #9a1b2e; }

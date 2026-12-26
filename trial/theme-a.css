@@ -1,0 +1,140 @@
+/* THEME A — Graphite ledger.
+   Cool neutral graphite, one restrained slate-blue accent, square-ish 6px
+   surfaces, hairline dividers instead of cards, small-caps micro labels and a
+   generous vertical rhythm. Numbers set in the same sans as everything else so
+   the screen reads like an internal bank console rather than a poster. */
+
+html[data-theme="a"] .file-card {
+    --bg: #0c0e11;
+    --bg-2: #14181d;
+    --bg-3: #1b2027;
+    --line: rgba(255, 255, 255, 0.075);
+    --line-2: rgba(255, 255, 255, 0.14);
+    --ink: #f2f4f7;
+    --ink-2: #b9c0ca;
+    --ink-3: #7c858f;
+    --amber: #7fa8d9;
+    --amber-soft: #b9d0ea;
+    --ds-page: #0c0e11;
+    --ds-ink: #f2f4f7;
+    --ds-ink-2: #b9c0ca;
+    --ds-ink-3: #7c858f;
+    --ds-hairline: rgba(255, 255, 255, 0.075);
+    --bm-gold: #7fa8d9;
+    --bm-gold-soft: #b9d0ea;
+    --file-font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0c0e11;
+    color: #f2f4f7;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    letter-spacing: 0;
+}
+html[data-theme="a"] body { background: #0c0e11; }
+
+html[data-theme="a"] .file-card > .file-header {
+    padding: 22px 20px 16px;
+    background: none;
+    border-bottom: 1px solid var(--line);
+}
+html[data-theme="a"] .file-card .file-title { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+html[data-theme="a"] .file-card .file-fact { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+html[data-theme="a"] .file-card .file-fact bdi { color: var(--ink-2); font-weight: 500; letter-spacing: 0.12em; }
+html[data-theme="a"] .team-trial-badge { border: 1px solid var(--line-2); border-radius: 4px; background: none; color: var(--ink-2); font-size: 9px; letter-spacing: 0.18em; }
+html[data-theme="a"] .file-card .team-databar { margin: 0 20px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+html[data-theme="a"] .team-databar-line { font-size: 11px; letter-spacing: 0.04em; }
+html[data-theme="a"] .team-refresh { border-radius: 4px; border-color: var(--line-2); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* Tabs: words only, one accent rule under the open one. */
+html[data-theme="a"] .team-tabs { gap: 0; border-bottom: 1px solid var(--line); }
+html[data-theme="a"] .team-tab {
+    min-height: 42px; padding: 12px 2px; margin-bottom: -1px;
+    color: var(--ink-3); font-size: 11px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase;
+}
+html[data-theme="a"] .team-tab::before { display: none; }
+html[data-theme="a"] .team-tab::after { inset-inline: 0; height: 2px; border-radius: 0; background: var(--amber); opacity: 0; }
+html[data-theme="a"] .team-tab-on { background: none; color: var(--ink); font-weight: 600; }
+html[data-theme="a"] .team-tab-on::after { opacity: 1; }
+html[data-theme="a"] .team-tab:hover { color: var(--ink-2); }
+
+html[data-theme="a"] .team-panel { padding: 0 20px; gap: 24px; padding-top: 18px; padding-bottom: 8px; }
+html[data-theme="a"] .team-panel::before { display: none; }
+
+/* Today */
+html[data-theme="a"] .today { gap: 18px; }
+html[data-theme="a"] .today-head { gap: 6px; }
+html[data-theme="a"] .today-eyebrow { font-size: 10px; letter-spacing: 0.18em; color: var(--ink-3); }
+html[data-theme="a"] .today-title { font-family: inherit; font-size: 24px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+html[data-theme="a"] .today-seat {
+    padding: 18px 18px 20px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg-2); box-shadow: none;
+}
+html[data-theme="a"] .today-seat-label { font-size: 9.5px; letter-spacing: 0.18em; color: var(--ink-3); }
+html[data-theme="a"] .today-seat-value { font-family: inherit; font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
+html[data-theme="a"] .today-seat-none { font-size: 18px; font-weight: 500; }
+html[data-theme="a"] .today-seat-meta { font-size: 11.5px; letter-spacing: 0.01em; }
+html[data-theme="a"] .today-chip {
+    border: 1px solid var(--line-2); border-radius: 4px; background: none;
+    font-size: 9px; letter-spacing: 0.14em; color: var(--ink-2); padding: 3px 8px;
+}
+html[data-theme="a"] .today-chip-alert { border-color: rgba(255, 122, 107, 0.4); color: #ff8f80; animation: none; }
+
+/* Stats: a strip with hairline dividers, no boxes. */
+html[data-theme="a"] .today-stats { grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+html[data-theme="a"] .today-stat { padding: 16px 0 14px; border: 0; border-radius: 0; background: none; }
+html[data-theme="a"] .today-stat + .today-stat { border-inline-start: 1px solid var(--line); padding-inline-start: 16px; }
+html[data-theme="a"] .today-stat-value { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+html[data-theme="a"] .today-stat-of { font-size: 12px; font-weight: 400; }
+html[data-theme="a"] .today-stat-label { margin-top: 6px; font-size: 9.5px; letter-spacing: 0.16em; font-weight: 500; }
+
+html[data-theme="a"] .today-block { padding: 16px 0 0; border: 0; border-radius: 0; background: none; gap: 10px; }
+html[data-theme="a"] .today-block + .today-block,
+html[data-theme="a"] .today-rowlink { border-top: 1px solid var(--line); }
+html[data-theme="a"] .today-block-title { font-size: 9.5px; letter-spacing: 0.18em; font-weight: 500; }
+html[data-theme="a"] .today-link { font-size: 11px; letter-spacing: 0.04em; color: var(--amber); }
+html[data-theme="a"] .today-note { font-size: 11.5px; line-height: 1.6; }
+html[data-theme="a"] .today-quality-value { font-family: inherit; font-size: 24px; font-weight: 600; color: var(--ink); }
+html[data-theme="a"] .today-rowlink { border: 0; border-radius: 0; padding: 14px 0; font-size: 12px; letter-spacing: 0.02em; }
+html[data-theme="a"] .today-actions { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+html[data-theme="a"] .today-primary { min-height: 44px; border-radius: 6px; background: var(--amber); color: #08111c; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+html[data-theme="a"] .today-secondary { min-height: 44px; border-radius: 6px; border-color: var(--line-2); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+
+/* Performance card: a record, not a tile. */
+html[data-theme="a"] .team-p { gap: 16px; }
+html[data-theme="a"] .team-p-title { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+html[data-theme="a"] .team-p-period { font-size: 11px; letter-spacing: 0.03em; }
+html[data-theme="a"] .team-p-list { gap: 0; border-top: 1px solid var(--line); }
+html[data-theme="a"] .team-p-card { padding: 16px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; gap: 12px; }
+html[data-theme="a"] .team-p-name { font-size: 14px; font-weight: 600; letter-spacing: 0; }
+html[data-theme="a"] .team-p-idchip { font-size: 10px; letter-spacing: 0.12em; color: var(--ink-3); }
+html[data-theme="a"] .team-p-meta { font-size: 10.5px; letter-spacing: 0.02em; }
+html[data-theme="a"] .team-p-grid { grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+html[data-theme="a"] .team-p-label { font-size: 8.5px; letter-spacing: 0.16em; color: var(--ink-3); }
+html[data-theme="a"] .team-p-value { font-size: 14px; font-weight: 500; color: var(--ink); text-shadow: none; font-variant-numeric: tabular-nums; }
+
+html[data-theme="a"] .team-input { border-radius: 6px; border-color: var(--line-2); background: var(--bg-2); font-size: 14px; }
+html[data-theme="a"] .team-search .team-input { font-size: 14px; }
+html[data-theme="a"] .team-section-label { font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; }
+html[data-theme="a"] .team-row { border-bottom: 1px solid var(--line); }
+html[data-theme="a"] .team-row-seat { font-size: 13px; font-weight: 600; color: var(--ink); }
+html[data-theme="a"] { color-scheme: dark; }
+
+/* Mobile: the stacked section list becomes a compact tab rail. */
+html[data-theme="a"] .team-nav-top { flex-direction: row; gap: 0; margin: 0 0 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+html[data-theme="a"] .team-nav-top .team-tile {
+    flex: 1 1 0; min-height: 40px; padding: 11px 2px; border: 0; border-radius: 0; background: none;
+    justify-content: center; gap: 0; color: var(--ink-3);
+    font-size: 8.5px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
+}
+html[data-theme="a"] .team-nav-top .team-tile::before { display: none; }
+html[data-theme="a"] .team-nav-top .team-tile-on { border: 0; background: none; color: var(--ink); box-shadow: inset 0 -2px 0 var(--amber); }
+html[data-theme="a"] .team-bar-space { display: none; }
+html[data-theme="a"] .team-appbar { background: #0c0e11; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+html[data-theme="a"] .team-appbar-name { color: var(--ink); letter-spacing: 0.14em; }
+html[data-theme="a"] .team-appbar-section { color: var(--amber); letter-spacing: 0.14em; }
+html[data-theme="a"] .team-nav-top { background: #0c0e11; }
+html[data-theme="a"] .team-nav, html[data-theme="a"] .team-nav-top, html[data-theme="a"] .team-nav-top .team-tile { background: #0c0e11; }
+html[data-theme="a"] .team-nav-top .team-tile-on { background: none; }
+html[data-theme="a"] .team-seg { background: var(--bg-2); border: 1px solid var(--line); border-radius: 6px; padding: 3px; }
+html[data-theme="a"] .team-seg-btn { border-radius: 4px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+html[data-theme="a"] .team-seg-on { background: var(--bg-3); color: var(--ink); box-shadow: none; }

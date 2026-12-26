@@ -1,0 +1,215 @@
+/* THEME D — Control room in A's type: C's structure and density, sans type at A's scale.
+   Dark slate with a grid of hairlines, monospace figures and labels, 3px corners
+   and tight rows. Built for the person who scans twelve people and three numbers
+   in one look: everything is smaller, denser and aligned to a baseline grid. */
+
+html[data-theme="d"] .file-card {
+    --bg: #0b0f12;
+    --bg-2: #10161a;
+    --bg-3: #162027;
+    --line: rgba(120, 200, 255, 0.13);
+    --line-2: rgba(120, 200, 255, 0.28);
+    --ink: #e6edf2;
+    --ink-2: #a8b6bf;
+    --ink-3: #6c7c86;
+    --amber: #35d07f;
+    --amber-soft: #7ff0b4;
+    --ds-page: #0b0f12;
+    --ds-ink: #e6edf2;
+    --ds-ink-2: #a8b6bf;
+    --ds-ink-3: #6c7c86;
+    --ds-hairline: rgba(120, 200, 255, 0.13);
+    --bm-gold: #35d07f;
+    --bm-gold-soft: #7ff0b4;
+    --file-font-display: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    background: #0b0f12;
+    color: #e6edf2;
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+}
+html[data-theme="d"] body { background: #0b0f12; }
+
+html[data-theme="d"] .file-card > .file-header { padding: 14px 14px 10px; background: none; border-bottom: 1px solid var(--line); }
+html[data-theme="d"] .file-card .file-title { font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+html[data-theme="d"] .file-card .file-fact { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+html[data-theme="d"] .file-card .file-fact bdi { color: var(--ink-2); font-weight: 600; }
+html[data-theme="d"] .team-trial-badge { border: 1px solid var(--line-2); border-radius: 2px; background: none; color: var(--ink-2); font-size: 8px; letter-spacing: 0.18em; }
+html[data-theme="d"] .file-card .team-databar { margin: 0 14px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+html[data-theme="d"] .team-databar-line { font-size: 9.5px; letter-spacing: 0.04em; }
+html[data-theme="d"] .team-refresh { min-height: 24px; border-radius: 2px; border-color: var(--line-2); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+html[data-theme="d"] .team-tabs { gap: 0; border-bottom: 1px solid var(--line); }
+html[data-theme="d"] .team-tab {
+    min-height: 30px; padding: 8px 2px; margin-bottom: -1px; border-inline-end: 1px solid var(--line);
+    color: var(--ink-3); font-size: 9px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+}
+html[data-theme="d"] .team-tab::before { display: none; }
+html[data-theme="d"] .team-tab::after { inset-inline: 0; height: 2px; border-radius: 0; background: var(--amber); opacity: 0; }
+html[data-theme="d"] .team-tab-on { background: rgba(53, 208, 127, 0.1); color: var(--amber); font-weight: 700; }
+html[data-theme="d"] .team-tab-on::after { opacity: 1; }
+
+html[data-theme="d"] .team-panel { padding: 0 14px; gap: 10px; padding-top: 10px; padding-bottom: 6px; }
+html[data-theme="d"] .team-panel::before { display: none; }
+
+/* Today */
+html[data-theme="d"] .today { gap: 10px; }
+html[data-theme="d"] .today-head { gap: 3px; }
+html[data-theme="d"] .today-eyebrow { font-size: 8.5px; letter-spacing: 0.16em; color: var(--amber); }
+html[data-theme="d"] .today-title { font-family: inherit; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+html[data-theme="d"] .today-seat { padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg-2); gap: 8px; }
+html[data-theme="d"] .today-seat-main { gap: 3px; }
+html[data-theme="d"] .today-seat-label { font-size: 8px; letter-spacing: 0.16em; color: var(--ink-3); }
+html[data-theme="d"] .today-seat-value { font-family: inherit; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+html[data-theme="d"] .today-seat-none { font-size: 13px; font-weight: 400; color: var(--ink-2); }
+html[data-theme="d"] .today-seat-meta { font-size: 9.5px; letter-spacing: 0.03em; }
+html[data-theme="d"] .today-chip { border: 1px solid var(--line-2); border-radius: 2px; background: none; color: var(--ink-2); font-size: 8px; letter-spacing: 0.12em; padding: 2px 6px; }
+html[data-theme="d"] .today-chip-alert { border-color: rgba(255, 92, 74, 0.6); color: #ff5c4a; animation: none; }
+
+/* Stats: one instrument strip. */
+html[data-theme="d"] .today-stats { gap: 0; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+html[data-theme="d"] .today-stat { padding: 8px 10px; border: 0; border-radius: 0; background: var(--bg-2); }
+html[data-theme="d"] .today-stat + .today-stat { border-inline-start: 1px solid var(--line); }
+html[data-theme="d"] .today-stat-value { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+html[data-theme="d"] .today-stat-of { font-size: 10px; font-weight: 400; }
+html[data-theme="d"] .today-stat-label { margin-top: 3px; font-size: 8px; letter-spacing: 0.14em; font-weight: 600; }
+html[data-theme="d"] .today-stat-alert .today-stat-value { color: #ff5c4a; }
+
+html[data-theme="d"] .today-block { padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg-2); gap: 6px; }
+html[data-theme="d"] .today-block-title { font-size: 8px; letter-spacing: 0.16em; font-weight: 600; color: var(--ink-3); }
+html[data-theme="d"] .today-link { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+html[data-theme="d"] .today-note { font-size: 9.5px; line-height: 1.5; }
+html[data-theme="d"] .today-mine { font-size: 10px; }
+html[data-theme="d"] .today-quality-value { font-family: inherit; font-size: 18px; font-weight: 600; color: var(--amber); }
+html[data-theme="d"] .today-bar-wrap { padding: 0; }
+html[data-theme="d"] .today-bar { height: 4px; border-radius: 1px; background: rgba(230, 237, 242, 0.1); }
+html[data-theme="d"] .today-bar-part { border-radius: 1px; }
+html[data-theme="d"] .today-legend { gap: 8px; }
+html[data-theme="d"] .today-legend-item { font-size: 9px; letter-spacing: 0.02em; }
+html[data-theme="d"] .today-rowlink { min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg-2); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+html[data-theme="d"] .today-actions { grid-template-columns: 1fr auto; gap: 6px; margin-top: 0; }
+html[data-theme="d"] .today-primary { min-height: 34px; border-radius: 3px; background: var(--amber); color: #05130b; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+html[data-theme="d"] .today-secondary { min-height: 34px; padding: 0 12px; border-radius: 3px; border-color: var(--line-2); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+
+/* Performance: compact instrument rows, three figures across. */
+html[data-theme="d"] .team-p { gap: 8px; }
+html[data-theme="d"] .team-p-title { font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+html[data-theme="d"] .team-p-period { font-size: 9px; letter-spacing: 0.04em; color: var(--ink-3); }
+html[data-theme="d"] .team-p-list { gap: 4px; }
+html[data-theme="d"] .team-p-card { padding: 8px 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg-2); gap: 6px; }
+html[data-theme="d"] .team-p-head { gap: 1px; }
+html[data-theme="d"] .team-p-name { font-size: 11px; font-weight: 600; letter-spacing: 0.01em; }
+html[data-theme="d"] .team-p-idchip { font-size: 8.5px; letter-spacing: 0.1em; color: var(--amber); }
+html[data-theme="d"] .team-p-meta { font-size: 8.5px; letter-spacing: 0.04em; }
+html[data-theme="d"] .team-p-grid { grid-template-columns: repeat(3, 1fr); gap: 6px 8px; }
+html[data-theme="d"] .team-p-figure { gap: 0; padding-top: 4px; border-top: 1px solid var(--line); }
+html[data-theme="d"] .team-p-label { font-size: 7.5px; letter-spacing: 0.1em; color: var(--ink-3); }
+html[data-theme="d"] .team-p-value { font-size: 11px; font-weight: 600; color: var(--ink); text-shadow: none; letter-spacing: 0; }
+
+html[data-theme="d"] .team-input { border-radius: 3px; border-color: var(--line); background: var(--bg-2); font-size: 11px; height: 34px; }
+html[data-theme="d"] .team-search .team-input { font-size: 11px; }
+html[data-theme="d"] .team-section-label { font-size: 8px; letter-spacing: 0.14em; }
+html[data-theme="d"] .team-row { border-bottom: 1px solid var(--line); padding-top: 6px; padding-bottom: 6px; }
+html[data-theme="d"] .team-row-name { font-size: 11px; }
+html[data-theme="d"] .team-row-meta { font-size: 9px; }
+html[data-theme="d"] .team-row-seat { font-size: 10px; color: var(--amber); }
+html[data-theme="d"] { color-scheme: dark; }
+
+/* Mobile: a narrow instrument rail with a hard bottom rule. */
+html[data-theme="d"] .team-nav-top { flex-direction: row; gap: 0; margin: 0 0 2px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+html[data-theme="d"] .team-nav-top .team-tile {
+    flex: 1 1 0; min-height: 28px; padding: 8px 2px; border: 0; border-inline-end: 1px solid var(--line); border-radius: 0; background: none;
+    justify-content: center; gap: 0; color: var(--ink-3);
+    font-size: 8px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+}
+html[data-theme="d"] .team-nav-top .team-tile::before { display: none; }
+html[data-theme="d"] .team-nav-top .team-tile-on { border: 0; background: rgba(53, 208, 127, 0.12); color: var(--amber); box-shadow: inset 0 -2px 0 var(--amber); }
+html[data-theme="d"] .team-bar-space { display: none; }
+html[data-theme="d"] .team-appbar { background: #0b0f12; color: var(--ink-3); border-bottom: 1px solid var(--line); }
+html[data-theme="d"] .team-appbar-name { color: var(--ink); letter-spacing: 0.12em; }
+html[data-theme="d"] .team-appbar-section { color: var(--amber); letter-spacing: 0.12em; }
+html[data-theme="d"] .team-nav-top { background: #0b0f12; }
+html[data-theme="d"] .team-nav, html[data-theme="d"] .team-nav-top, html[data-theme="d"] .team-nav-top .team-tile { background: #0b0f12; }
+html[data-theme="d"] .team-nav-top .team-tile-on { background: rgba(53, 208, 127, 0.12); }
+html[data-theme="d"] .team-seg { background: var(--bg-2); border: 1px solid var(--line); border-radius: 3px; padding: 2px; }
+html[data-theme="d"] .team-seg-btn { border-radius: 2px; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); min-height: 24px; }
+html[data-theme="d"] .team-seg-on { background: rgba(53,208,127,0.14); color: var(--amber); box-shadow: none; }
+
+/* ---------------------------------------------------------------- TYPE
+   C's density came from 8-11px type. Here the same density comes from the
+   rules, the 3px boxes and the tight row spacing, and the type is A's: one
+   sans for everything including numbers, 9-12px labels, 14-28px values. */
+
+html[data-theme="d"] .file-card {
+    --file-font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Masthead and bar */
+html[data-theme="d"] .file-card .file-title { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
+html[data-theme="d"] .file-card .file-fact { font-size: 10px; letter-spacing: 0.16em; }
+html[data-theme="d"] .team-trial-badge { font-size: 9px; letter-spacing: 0.18em; }
+html[data-theme="d"] .team-databar-line { font-size: 11px; letter-spacing: 0.03em; }
+html[data-theme="d"] .team-refresh { font-size: 10px; letter-spacing: 0.12em; min-height: 26px; }
+html[data-theme="d"] .team-appbar { font-family: inherit; }
+html[data-theme="d"] .team-appbar-name, html[data-theme="d"] .team-appbar-section { font-size: 11px; letter-spacing: 0.14em; }
+
+/* Tab rail: C's rail, A's label */
+html[data-theme="d"] .team-tab { min-height: 34px; padding: 10px 2px; font-size: 10px; letter-spacing: 0.12em; font-weight: 600; }
+html[data-theme="d"] .team-nav-top .team-tile { min-height: 34px; padding: 10px 2px; font-size: 10px; letter-spacing: 0.1em; font-weight: 600; }
+
+/* Today */
+html[data-theme="d"] .today-eyebrow { font-size: 10px; letter-spacing: 0.18em; font-weight: 600; }
+html[data-theme="d"] .today-title { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
+html[data-theme="d"] .today-seat { padding: 12px 14px; gap: 8px; }
+html[data-theme="d"] .today-seat-label { font-size: 9.5px; letter-spacing: 0.18em; font-weight: 500; }
+html[data-theme="d"] .today-seat-value { font-size: 26px; font-weight: 600; letter-spacing: -0.015em; }
+html[data-theme="d"] .today-seat-none { font-size: 17px; font-weight: 500; }
+html[data-theme="d"] .today-seat-meta { font-size: 11.5px; letter-spacing: 0.01em; }
+html[data-theme="d"] .today-chip { font-size: 9px; letter-spacing: 0.14em; font-weight: 600; padding: 3px 7px; }
+html[data-theme="d"] .today-stat { padding: 10px 12px; }
+html[data-theme="d"] .today-stat-value { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+html[data-theme="d"] .today-stat-of { font-size: 12px; font-weight: 400; }
+html[data-theme="d"] .today-stat-label { font-size: 9.5px; letter-spacing: 0.16em; font-weight: 500; margin-top: 4px; }
+html[data-theme="d"] .today-block { padding: 12px 14px; gap: 8px; }
+html[data-theme="d"] .today-block-title { font-size: 9.5px; letter-spacing: 0.18em; font-weight: 500; }
+html[data-theme="d"] .today-link { font-size: 11px; letter-spacing: 0.04em; font-weight: 600; }
+html[data-theme="d"] .today-note { font-size: 11.5px; line-height: 1.55; }
+html[data-theme="d"] .today-mine { font-size: 12px; }
+html[data-theme="d"] .today-quality-value { font-size: 24px; font-weight: 600; }
+html[data-theme="d"] .today-legend-item { font-size: 11px; }
+html[data-theme="d"] .today-rowlink { min-height: 38px; font-size: 12px; letter-spacing: 0.02em; text-transform: none; }
+html[data-theme="d"] .today-primary { min-height: 40px; font-size: 12px; letter-spacing: 0.06em; font-weight: 600; }
+html[data-theme="d"] .today-secondary { min-height: 40px; font-size: 12px; letter-spacing: 0.06em; font-weight: 500; }
+html[data-theme="d"] .team-seg-btn { min-height: 30px; font-size: 11px; letter-spacing: 0.06em; font-weight: 600; }
+
+/* Performance: C's three-column instrument grid, A's type */
+html[data-theme="d"] .team-p-title { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
+html[data-theme="d"] .team-p-period { font-size: 11px; letter-spacing: 0.03em; }
+html[data-theme="d"] .team-p-card { padding: 10px 12px; gap: 8px; }
+html[data-theme="d"] .team-p-name { font-size: 14px; font-weight: 600; letter-spacing: 0; }
+html[data-theme="d"] .team-p-idchip { font-size: 10px; letter-spacing: 0.12em; font-weight: 600; }
+html[data-theme="d"] .team-p-meta { font-size: 10.5px; letter-spacing: 0.02em; }
+html[data-theme="d"] .team-p-label { font-size: 9px; letter-spacing: 0.14em; font-weight: 500; }
+html[data-theme="d"] .team-p-value { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+html[data-theme="d"] .team-p-figure { padding-top: 5px; }
+
+/* Lists and fields */
+html[data-theme="d"] .team-input { font-size: 13px; height: 38px; }
+html[data-theme="d"] .team-search .team-input { font-size: 13px; }
+html[data-theme="d"] .team-section-label { font-size: 9.5px; letter-spacing: 0.16em; }
+html[data-theme="d"] .team-row { padding-top: 8px; padding-bottom: 8px; }
+html[data-theme="d"] .team-row-name { font-size: 14px; }
+html[data-theme="d"] .team-row-meta { font-size: 11.5px; }
+html[data-theme="d"] .team-row-seat { font-size: 13px; }
+
+/* The five-tab rail cannot hold 10px uppercase labels in five equal columns at
+   390px (PERFORMANCE needs ~78px, an equal column gives ~71px). Rather than
+   shrink the type, the rail sizes to its content and scrolls if it must. */
+html[data-theme="d"] .team-nav-top { overflow-x: auto; }
+html[data-theme="d"] .team-nav-top .team-tile { flex: 0 0 auto; padding: 10px 9px; }

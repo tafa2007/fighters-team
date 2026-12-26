@@ -1,0 +1,42 @@
+/* Attendance summary block (percent, bar, "x of 12 present", state counters).
+ *
+ * style.signal.22.css turns .team-summary into a two-column grid and gives
+ * every direct child of .team-summary-split a dark pill, so on a phone the
+ * counters landed on top of the progress bar and the numbers sat in dark
+ * circles. This puts the block back to the stacked layout the app was built
+ * with: percent, bar, line, then the counters as one wrapping line.
+ */
+.team-attend .team-summary {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 18px 0 16px !important;
+  border-top: 1px solid var(--line-1) !important;
+  border-bottom: 1px solid var(--line-1) !important;
+}
+.team-attend .team-summary-percent {
+  font-size: 52px !important;
+  line-height: 1 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.035em !important;
+}
+.team-attend .team-progress {
+  margin-top: 4px !important;
+}
+.team-attend .team-summary-line {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+.team-attend .team-summary-split {
+  display: block !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+}
+.team-attend .team-summary-split > * {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
