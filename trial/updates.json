@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-23T23:55:00+02:00",
+ "updated": "2026-12-26T12:53:00+02:00",
  "updates": [
+  {
+   "id": "2026-12-26-rebuild-175",
+   "kind": "app",
+   "version": "1.75",
+   "date": "26 Dec 2026",
+   "changes": [
+    "The trial app was rebuilt and put back on the trial download page",
+    "Reinstall it once from that page: the phone will not take it on top of the old copy",
+    "Version stays 1.75, and your scores, seat plan and schedule are unchanged"
+   ]
+  },
   {
    "id": "2026-12-23-175",
    "kind": "app",

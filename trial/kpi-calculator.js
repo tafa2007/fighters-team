@@ -206,8 +206,8 @@
   }
 
   // The roster comes from what the signed-in app already holds on this device, so
-  // the page itself carries no names and no Cisco IDs. Signed out, only the bare
-  // IDs remain so the calculator still has something to pick from.
+  // the page itself carries no names and no Cisco IDs. With nothing signed in the
+  // picker stays empty and the Cisco ID is typed into the field below.
   var AGENTS = (function () {
     var out = [];
     try {
@@ -218,7 +218,6 @@
         if (rows[i] && rows[i].id) out.push([String(rows[i].id), String(rows[i].name || '')]);
       }
     } catch (e) {}
-    if (!out.length) out = [['7109', ''], ['5964', ''], ['7762', ''], ['7222', ''], ['7126', ''], ['7259', ''], ['8168', ''], ['8003', ''], ['6924', ''], ['5891', ''], ['7940', ''], ['8326', '']];
     return out;
   })();
 
@@ -313,12 +312,13 @@
 
     var context = document.createElement('div');
     context.className = 'kc-context';
-    var opts = '<option value="">New number</option>' + AGENTS.map(function (a) {
+    var opts = '<option value="">New number</option>' +
+      (AGENTS.length ? '' : '<option value="" disabled>Sign in to the app to pick a name</option>') + AGENTS.map(function (a) {
       return '<option value="' + a[0] + '">' + a[0] + (a[1] ? ' · ' + esc(a[1]) : '') + '</option>';
     }).join('');
     context.innerHTML =
       '<label class="kc-field"><span class="kc-flabel">Agent</span><select class="kc-select kc-agent">' + opts + '</select></label>' +
-      '<label class="kc-field"><span class="kc-flabel">Cisco ID</span><input class="kc-input kc-id" type="text" inputmode="numeric" placeholder="e.g. 7109" /></label>' +
+      '<label class="kc-field"><span class="kc-flabel">Cisco ID</span><input class="kc-input kc-id" type="text" inputmode="numeric" placeholder="e.g. 1234" /></label>' +
       '<label class="kc-field"><span class="kc-flabel">Working days</span><input class="kc-input" type="number" step="1" min="0" data-k="workingDays" placeholder="e.g. 15" /></label>' +
       '<label class="kc-field"><span class="kc-flabel">Calls</span><input class="kc-input" type="number" step="1" min="0" data-k="calls" placeholder="e.g. 900" /></label>';
     wrap.appendChild(context);
