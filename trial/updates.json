@@ -3,7 +3,7 @@
  "updates": [
   {
    "id": "2026-12-26-rebuild-175",
-   "kind": "app",
+   "kind": "build",
    "version": "1.75",
    "date": "26 Dec 2026",
    "changes": [
